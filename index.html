@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f4e5f">
 <title>屏東廠藥品品質抽查表</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="top">
@@ -57,6 +57,10 @@
       <button class="btn big ghost" id="btnDownload">只下載 Excel（不送出）</button>
     </div>
   </section>
+  <details class="card idx-card" open>
+    <summary>本月指數</summary>
+    <div id="monthIdx"></div>
+  </details>
   <p class="foot">資料來源：Google Sheet（Sheet3／Sheet1／工作表1／Sheet5／公司藥主檔）</p>
 </main>
 
@@ -66,12 +70,24 @@
     <div class="sheet-body" id="modalBody"></div>
   </div>
 </div>
+<div class="bottombar">
+  <div class="bb-inner">
+    <div class="bb-score">
+      <div><span class="bb-big" id="bbWeek">0.00%</span><span class="bb-unit">本週不合格率</span></div>
+      <div class="bb-sub" id="bbSub">—</div>
+    </div>
+    <div class="bb-btns">
+      <button class="btn bb-ghost" id="bbDownload">只下載</button>
+      <button class="btn primary" id="bbSave">送出並輸出 Excel</button>
+    </div>
+  </div>
+</div>
 <div id="toast" class="toast hidden"></div>
 
-<script src="jszip.min.js?v=8"></script>
+<script src="jszip.min.js?v=9"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-<script src="config.js?v=8"></script>
-<script src="core.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="config.js?v=9"></script>
+<script src="core.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

@@ -116,3 +116,28 @@ table.sum td.c { text-align: center; }
 .up-opt { display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink) !important; }
 .up-opt.warn { border-color: #f1d9a8; background: #fffaf0; }
 .form .up-opt input { width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0 8px 0 0; vertical-align: -4px; }
+
+/* 本月指數 */
+.idx-card > summary { font-size: 17px; font-weight: 700; cursor: pointer; padding: 2px 0 8px; }
+table.idx { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+table.idx th { text-align: left; font-weight: 700; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+table.idx td { padding: 9px 6px; border-bottom: 1px solid #eef2f3; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans TC", monospace; }
+table.idx .n { text-align: right; }
+table.idx tr.cur td { background: #f3f8f9; }
+table.idx tr.tot td { font-weight: 700; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+/* 底部固定列 */
+main { padding-bottom: 120px; }
+.bottombar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #16252b; color: #fff; padding-bottom: env(safe-area-inset-bottom); }
+.bb-inner { max-width: 720px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+.bb-score { flex: 1; min-width: 0; }
+.bb-big { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+.bb-unit { font-size: 13px; opacity: .75; margin-left: 6px; }
+.bb-sub { font-size: 12px; opacity: .75; line-height: 1.35; white-space: pre-line; }
+.bb-btns { display: flex; gap: 8px; }
+.bb-btns .btn { min-height: 44px; font-weight: 700; white-space: nowrap; }
+.bb-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); }
+.bottombar .btn.primary { background: #2563c9; border-color: #2563c9; }
+.toast { bottom: calc(90px + env(safe-area-inset-bottom)); }
+@media (max-width: 420px) { .bb-big { font-size: 22px; } .bb-unit { display: none; } .bb-btns .btn { padding: 8px 10px; font-size: 14px; } }
+table.idx th, table.idx td.n { white-space: nowrap; }
+.idx-sub { font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; font-size: 12px; color: var(--muted); margin-top: 2px; }

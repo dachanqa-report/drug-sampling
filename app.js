@@ -262,6 +262,25 @@
       '<div class="weeks">' + esc(weekTxt) + (s.month.overflow ? '（本月超過 5 次抽查，只計前 5 次）' : '') + '</div>' +
       (errs.length ? '<div class="errors">送出前還需要處理：<ul>' + errs.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul></div>' : '');
     $('#btnSave').disabled = !!errs.length || !data;
+    renderMonthIndex(s);
+    renderBottomBar(s, errs);
+  }
+  // 本月指數：本月每份週報（含目前這份）的不合格數、總數、不合格率與本月累計
+  function renderMonthIndex(s) {
+    const code = d => { const r = data && data.records.find(x => x.date === d); return r && r.code ? r.code : C.reportCode(d); };
+    const roc = d => { const p = d.split('-'); return (+p[0] - 1911) + '/' + p[1] + '/' + p[2]; };
+    const rows = s.month.weeks.map((w, k) => '<tr' + (w.date === report.date ? ' class="cur"' : '') + '><td>' + roc(w.date) +
+      '<div class="idx-sub">第' + '一二三四五'[k] + '週 · ' + esc(code(w.date)) + (w.date === report.date ? '（本表）' : '') + '</div></td><td class="n">' + w.fail +
+      '</td><td class="n">' + w.total + '</td><td class="n">' + pct(w.fail, w.total) + '</td></tr>').join('');
+    $('#monthIdx').innerHTML = '<table class="idx"><thead><tr><th>日期</th><th class="n">不合格</th><th class="n">總數</th><th class="n">不合格率</th></tr></thead><tbody>' + rows +
+      '<tr class="tot"><td>本月累計</td><td class="n">' + s.month.fail + '</td><td class="n">' + s.month.total + '</td><td class="n">' + pct(s.month.fail, s.month.total) + '</td></tr></tbody></table>' +
+      '<p class="hint">資料來源：Google 試算表「抽查紀錄」，依抽查日期排成第一～第五週，換月自動重新開始' + (s.month.overflow ? '（本月超過 5 次，只計前 5 次）' : '') + '。輸出 Excel 時一併寫入「不合格率」工作表。</p>';
+  }
+  function renderBottomBar(s, errs) {
+    $('#bbWeek').textContent = pct(s.fail, s.total);
+    $('#bbSub').textContent = '不合格 ' + s.fail + ' / ' + s.total + '　本月累計 ' + pct(s.month.fail, s.month.total) + '（' + s.month.fail + ' / ' + s.month.total + '）' +
+      (errs.length ? '\n尚有 ' + errs.length + ' 項待處理' : '\n全部項目已填寫');
+    $('#bbSave').disabled = !!errs.length || !data;
   }
   function renderAll() { renderDate(); renderItems(); renderSummary(); }
   function changed(i) { if (i != null) { recompute(report.items[i]); renderItem(i); } renderSummary(); saveDraft(); }
@@ -454,7 +473,7 @@
 
   async function onSave() {
     const errs = validate(); if (errs.length) return toast('還有 ' + errs.length + ' 項需要處理');
-    const btn = $('#btnSave'); btn.disabled = true; btn.textContent = '送出中…';
+    const btn = $('#btnSave'); btn.disabled = true; btn.textContent = '送出中…'; $('#bbSave').disabled = true; $('#bbSave').textContent = '送出中…';
     try {
       const rep = serial(report);
       const r = await api('saveReport', { report: rep });
@@ -468,7 +487,7 @@
       toast('已送出（已查過紀錄：客戶藥 ' + r.addedCust + '、公司藥 ' + r.addedComp + ' 筆），Excel 下載中', 4000);
       renderAll();
     } catch (e) { toast('送出失敗：' + e.message, 5000); }
-    btn.textContent = '送出並下載 Excel'; renderSummary();
+    btn.textContent = '送出並下載 Excel'; $('#bbSave').textContent = '送出並輸出 Excel'; renderSummary();
   }
   async function onDownload() {
     if (!report.items.some(it => it.name)) return toast('還沒有任何品項');
@@ -649,6 +668,8 @@
     $('#btnRandComp').addEventListener('click', () => randomAll('comp'));
     $('#btnSave').addEventListener('click', onSave);
     $('#btnDownload').addEventListener('click', onDownload);
+    $('#bbSave').addEventListener('click', onSave);
+    $('#bbDownload').addEventListener('click', onDownload);
     $('#btnHistory').addEventListener('click', openHistory);
     $('#btnChecked').addEventListener('click', openChecked);
     $('#btnUpload').addEventListener('click', openUpload);
